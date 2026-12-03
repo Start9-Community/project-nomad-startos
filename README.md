@@ -101,7 +101,7 @@ All three bindings share one StartOS host. Add a custom domain once, then enable
 
 Kolibri Content serves only Kolibri's sandbox page and downloaded course files. The browser loads them from the page's hostname on port 8311, so enable its HTTPS address at that port on any hostname you use for interactive lessons. The binding is **not gated**: a password challenge inside the sandboxed iframe breaks the content. It is not meant to be opened directly.
 
-The proxy also checks the password on the gated listeners for connections off loopback, including direct requests from other packages. The package requires StartOS 0.4.3 or later (`osVersion` in the manifest), whose Basic-auth gate rejects cross-origin browser writes and upgrades; the Command Center has no CSRF protection of its own. MySQL, Redis and Qdrant publish no interface. MySQL runs with `--mysqlx=OFF` so the X Plugin does not listen on the bridge.
+The proxy checks the password on the gated listeners for connections off loopback, including direct requests from other packages. The main listener rejects cross-origin browser writes and upgrades; early images reporting StartOS 0.4.3 lack that check at the StartOS gate. The manifest still requires StartOS 0.4.3 or later. MySQL, Redis and Qdrant publish no interface. MySQL runs with `--mysqlx=OFF` so the X Plugin does not listen on the bridge.
 
 ## Installation and First-Run Flow
 
